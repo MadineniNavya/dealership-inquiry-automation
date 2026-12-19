@@ -1,0 +1,12 @@
+{
+  "description": "Inquiry form protected by a visible CAPTCHA checkbox widget (served locally at a reCAPTCHA-like path). Expected to stop with BLOCKED and never POST.",
+  "routes": {"/": "index.html", "/new-cars/": "inventory.html", "/recaptcha/api2/anchor": "captcha.html"},
+  "vdp_patterns": [{"regex": "^/vehicle-details/\\d{4}-[a-z0-9-]+-(?P<vin>[A-Za-z0-9]{17})$", "file": "vdp.html"}],
+  "lead_endpoint": "/api/lead",
+  "lead_response": {"status": 200, "content_type": "application/json", "body": "{\"success\": true}"},
+  "vehicles": [
+    {"vin": "1FTFW1E53SFA11223", "year": 2025, "make": "Ford", "model": "F-150", "trim": "XLT", "stock": "F3001"},
+    {"vin": "3GNKBCRS4SS556677", "year": 2025, "make": "Chevrolet", "model": "Blazer", "trim": "RS", "stock": "C3002"}
+  ],
+  "expected_status": "BLOCKED"
+}

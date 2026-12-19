@@ -1,0 +1,12 @@
+{
+  "description": "Lead endpoint returns HTTP 500 with success=false and the page shows an error message. Expected FAILED.",
+  "routes": {"/": "index.html", "/new-inventory/": "inventory.html"},
+  "vdp_patterns": [{"regex": "^/new-inventory/vehicle/(?P<vin>[A-Za-z0-9]{17})/$", "file": "vdp.html"}],
+  "lead_endpoint": "/api/lead",
+  "lead_response": {"status": 500, "content_type": "application/json", "body": "{\"success\": false, \"error\": \"Lead service unavailable\"}"},
+  "vehicles": [
+    {"vin": "5TDKRKEC4SS112233", "year": 2025, "make": "Toyota", "model": "Tundra", "trim": "Limited", "stock": "E5001"},
+    {"vin": "4T1G11AKXSU654321", "year": 2025, "make": "Toyota", "model": "Camry", "trim": "LE", "stock": "E5002"}
+  ],
+  "expected_status": "FAILED"
+}

@@ -1,0 +1,43 @@
+<!doctype html><html><head><style>button[aria-pressed=true]{background:#def}</style></head><body>
+<div id="app"></div>
+<script>
+const Q = ["Is this car still available?", "Can I schedule a test drive?", "What would my monthly payment be?", "What is my trade-in worth?",
+           "Is the price negotiable?", "Where is this car located?", "Something else on your mind?"];
+const picked = new Set();
+function step1() {
+  app.innerHTML = `<div><span>Your questions</span> <span>Step 1 of 2</span><div role="group"><h2>What can we help with?</h2><p>Pick as many as you like.</p>
+    ${Q.map((q,i)=>`<button type="button" class="q" data-i="${i}" aria-pressed="false">${q}</button>`).join('')}
+    <p>Pick at least one question to continue.</p><button type="button" id="cont" disabled>Continue</button></div></div>`;
+  app.querySelectorAll('.q').forEach(b => b.onclick = () => {
+    const i = b.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i);
+    b.setAttribute('aria-pressed', picked.has(i));
+    // Like a React re-render: the Continue button is replaced by a NEW element.
+    const fresh = document.createElement('button');
+    fresh.type = 'button'; fresh.id = 'cont'; fresh.textContent = 'Continue';
+    fresh.disabled = picked.size === 0; fresh.onclick = () => setTimeout(step2, 400);
+    cont.replaceWith(fresh); });
+  cont.onclick = () => setTimeout(step2, 400);   // animated transition
+}
+function step2() {
+  app.innerHTML = `<div><span>Your info</span> <span>Step 2 of 2</span>
+    <button type="button" id="back">Back to questions</button><h2>How can we contact you?</h2>
+    <p>A team member will get back to you shortly with answers.</p>
+    <div role="group">
+      <div><label for="fn">First Name<span>*</span></label><input id="fn"></div>
+      <div><label for="ln">Last Name<span>*</span></label><input id="ln"></div>
+      <div><label for="em">Email<span>*</span></label><input id="em"></div>
+      <div><label for="ph">Phone<span>*</span></label><input id="ph"></div>
+    </div>
+    <button type="button" id="sub">Submit Inquiry »</button>
+    <p>By clicking “Submit Inquiry”, you agree to our Terms of Service and that we may contact you about your inquiry.</p></div>`;
+  back.onclick = step1;
+  sub.onclick = async () => {
+    const body = {questions: [...picked].map(i => Q[i]), firstName: fn.value, lastName: ln.value, email: em.value, phone: ph.value,
+                  item: new URLSearchParams(location.search).get('item')};
+    if (!body.firstName || !body.lastName || !body.email || !body.phone) { alert('Please complete all required fields'); return; }
+    const r = await fetch('/api/lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    app.innerHTML = r.ok ? '<h2>Thanks, Test!</h2><p>Your inquiry has been sent. A team member will get back to you shortly.</p>' : '<p>Something went wrong.</p>';
+  };
+}
+step1();
+</script></body></html>

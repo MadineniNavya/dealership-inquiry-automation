@@ -1,0 +1,13 @@
+<!doctype html><html><head><title>New Honda Vehicles | Bravo Honda</title></head><body>
+<h1>New Vehicles</h1><div id="results">Loading vehicles…</div>
+<script>
+const cars = [
+  {vin:'7FARS4H52SE012345', t:'2025 Honda CR-V EX AWD', slug:'2025-honda-cr-v-ex-awd'},
+  {vin:'1HGCY2F55SA045678', t:'2025 Honda Accord Sport', slug:'2025-honda-accord-sport'}];
+setTimeout(() => {
+  document.getElementById('results').innerHTML = cars.map(c =>
+    `<div class="vehicle-card"><a class="photo" href="/inventory/new-${c.slug}-${c.vin}/">&nbsp;</a>
+     <h2><a href="/inventory/new-${c.slug}-${c.vin}/">${c.t}</a></h2><span>$34,500</span>
+     <button onclick="location.href='/inventory/new-${c.slug}-${c.vin}/'">View Vehicle</button></div>`).join('');
+}, 1500);
+</script></body></html>

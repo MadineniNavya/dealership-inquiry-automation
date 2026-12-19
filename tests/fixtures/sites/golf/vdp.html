@@ -1,0 +1,23 @@
+<!doctype html><html><head><title>New {{YEAR}} Honda {{MODEL}} for sale | Golf Honda - STK# {{STOCK}}</title>
+<style>#overlay{display:none;position:fixed;inset:0;background:#fff;z-index:10}#overlay.open{display:block}</style></head><body>
+<div class="slider"><button type="button">Previous Photo</button><button type="button">Next Photo</button></div>
+<div class="offers"><button type="button">Next Offer</button><button type="button" class="badge">More Info</button></div>
+<h1><span>New {{YEAR}} Honda</span> {{MODEL}} {{TRIM}}</h1>
+<dl><dt>Stock Number</dt><dd>{{STOCK}}</dd><dt>Drivetrain</dt><dd>Front-Wheel Drive</dd><dt>VIN</dt><dd id="vin"></dd></dl>
+<div class="cta"><a href="#" id="q60">60 Second Quote See Your Price — No Commitment Required</a>
+<a href="#">Build Your Deal Set Your Terms, Trade &amp; Down Payment</a>
+<a href="#" id="autofi">Check Availability</a>
+<a href="#" id="ask"><img alt="" width="10" height="10">Ask a Question</a></div>
+<div id="overlay"><div style="zoom:0.5"><iframe id="w" style="width:2400px;height:1700px;border:0" title="inquiry"></iframe></div><span onclick="overlay.classList.remove('open')">close</span></div>
+<script>
+const vins = {"54EC3CB5AC183410E003442A68232834": "1HGCY1F2XTA102443", "B9621E5FAC184067335A66BEF719BB20": "1HGCY1F23TA104455"};
+document.getElementById('vin').textContent = vins["{{VIN}}"];
+const open = (e) => { e.preventDefault(); document.getElementById('w').src = '/inquiry-widget.html?item={{VIN}}'; overlay.classList.add('open'); };
+document.getElementById('ask').onclick = open;
+document.getElementById('q60').onclick = (e) => e.preventDefault();  // opens a pricing tool, not modelled
+// Like AutoFi on a live site: a full-screen payment pop-up with no usable close button.
+document.getElementById('autofi').onclick = (e) => { e.preventDefault();
+  const d = document.createElement('div'); d.className = 'autofi-modal-container';
+  d.style.cssText = 'position:fixed;inset:0;background:#eee;z-index:99'; d.innerHTML = '<h2>Choose how you want to pay</h2><button>Cash</button><button>Finance</button>';
+  document.body.appendChild(d); };
+</script></body></html>

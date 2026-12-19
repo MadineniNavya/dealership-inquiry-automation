@@ -1,0 +1,12 @@
+{
+  "description": "Plain HTML form POST; server answers 200 with an empty body and the browser navigates to a blank page. No acknowledgement anywhere, so the honest result is UNCONFIRMED.",
+  "routes": {"/": "index.html", "/inventory/new/": "inventory.html"},
+  "vdp_patterns": [{"regex": "^/inventory/new/(?P<vin>[A-Za-z0-9]{17})$", "file": "vdp.html"}],
+  "lead_endpoint": "/api/lead",
+  "lead_response": {"status": 200, "content_type": "text/html", "body": ""},
+  "vehicles": [
+    {"vin": "2HKRS4H75SH098765", "year": 2025, "make": "Honda", "model": "HR-V", "trim": "LX", "stock": "D4001"},
+    {"vin": "1HGCY2F55SA045678", "year": 2025, "make": "Honda", "model": "Accord", "trim": "EX", "stock": "D4002"}
+  ],
+  "expected_status": "UNCONFIRMED"
+}

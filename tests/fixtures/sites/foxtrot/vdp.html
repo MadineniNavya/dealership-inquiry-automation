@@ -1,0 +1,11 @@
+<html><head><title>{{YEAR}} {{MAKE}} {{MODEL}} {{TRIM}}</title></head><body><h1>New {{YEAR}} {{MAKE}} {{MODEL}} {{TRIM}}</h1>
+<dl><dt>VIN</dt><dd>{{VIN}}</dd><dt>Stock #</dt><dd>{{STOCK}}</dd></dl>
+<form method="post" action="/api/lead"><h2>Request a Quote</h2>
+<label>Full Name* <input name="fullname" required></label>
+<label>Email* <input name="em" type="email" required></label>
+<label>Phone <input name="ph" type="tel"></label>
+<label>Preferred Contact Method*
+ <select name="pref" required><option value="">-- Select --</option><option>Phone</option><option>Email</option><option>Text</option></select></label>
+<input type="hidden" name="vin" value="{{VIN}}">
+<button type="submit">Request Quote</button></form>
+<footer>Foxtrot Ford, 77 Lafayette St, Salem, MA 01970</footer></body></html>

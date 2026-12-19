@@ -1,0 +1,12 @@
+{
+  "description": "Replica of a real Dealer.com VDP pattern observed read-only during development: VDP URLs carry a hex item id (not the VIN); no inline form; an 'Ask a Question' href='#' link opens an iframe holding a two-step wizard. Step 1 is toggle buttons (aria-pressed) with a disabled Continue; contact fields only exist on step 2, inside a <div role=group> (no <form>) with a 'Submit Inquiry »' button.",
+  "routes": {"/": "index.html", "/new-inventory/index.htm": "inventory.html", "/inquiry-widget.html": "widget.html"},
+  "vdp_patterns": [{"regex": "^/new/Honda/\\d{4}-Honda-[A-Za-z-]+--(?P<vin>[0-9a-f]{32})\\.htm$", "file": "vdp.html"}],
+  "lead_endpoint": "/api/lead",
+  "lead_response": {"status": 200, "content_type": "application/json", "body": "{\"status\": \"success\"}"},
+  "vehicles": [
+    {"vin": "54EC3CB5AC183410E003442A68232834", "real_vin": "1HGCY1F2XTA102443", "year": 2026, "make": "Honda", "model": "Accord", "trim": "LX Sedan", "stock": "TA102443"},
+    {"vin": "B9621E5FAC184067335A66BEF719BB20", "real_vin": "1HGCY1F23TA104455", "year": 2026, "make": "Honda", "model": "Accord", "trim": "LX Sedan", "stock": "TA104455"}
+  ],
+  "expected_status": "CONFIRMED"
+}

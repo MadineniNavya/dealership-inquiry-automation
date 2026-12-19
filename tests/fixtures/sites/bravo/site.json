@@ -1,0 +1,13 @@
+{
+  "description": "Dealer Inspire-style: dropdown nav, inventory cards rendered by JS after a delay, 'Check Availability' opens a modal with the form inside an iframe, placeholder-only inputs, phone input mask, required ZIP, required custom-styled consent checkbox, optional marketing opt-in.",
+  "routes": {"/": "index.html", "/new-vehicles/": "inventory.html", "/lead-frame.html": "lead-frame.html"},
+  "vdp_patterns": [{"regex": "^/inventory/new-\\d{4}-[a-z0-9-]+-(?P<vin>[A-Za-z0-9]{17})/$", "file": "vdp.html"}],
+  "lead_endpoint": "/api/lead",
+  "lead_response": {"status": 200, "content_type": "application/json", "body": "{\"success\": true, \"leadId\": \"B-2002\"}"},
+  "vehicles": [
+    {"vin": "7FARS4H52SE012345", "year": 2025, "make": "Honda", "model": "CR-V", "trim": "EX AWD", "stock": "H2001"},
+    {"vin": "1HGCY2F55SA045678", "year": 2025, "make": "Honda", "model": "Accord", "trim": "Sport", "stock": "H2002"}
+  ],
+  "expected_status": "CONFIRMED",
+  "expected_zip": "03060"
+}

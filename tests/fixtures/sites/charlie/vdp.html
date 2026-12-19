@@ -1,0 +1,6 @@
+<html><head><title>{{YEAR}} {{MAKE}} {{MODEL}}</title></head><body><h1>{{YEAR}} {{MAKE}} {{MODEL}} {{TRIM}}</h1><p>VIN: {{VIN}}</p>
+<form action="/api/lead" method="post"><h2>Request More Information</h2>
+ <label>First Name <input name="fname" required></label> <label>Last Name <input name="lname" required></label>
+ <label>Email <input type="email" name="email" required></label> <label>Phone <input type="tel" name="phone"></label>
+ <div class="g-recaptcha" data-size="normal"><iframe src="/recaptcha/api2/anchor?k=test&size=normal" width="304" height="78" title="reCAPTCHA"></iframe></div>
+ <button type="submit">Submit</button></form></body></html>

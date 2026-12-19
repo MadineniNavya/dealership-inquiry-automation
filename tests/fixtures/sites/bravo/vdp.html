@@ -1,0 +1,17 @@
+<!doctype html><html><head><title>{{YEAR}} {{MAKE}} {{MODEL}} | Bravo Honda</title>
+<style>.modal{display:none;position:fixed;top:40px;left:20%;width:60%;height:520px;background:#fff;border:1px solid #999}.modal.open{display:block}</style>
+</head><body>
+<h1>New {{YEAR}} {{MAKE}} {{MODEL}} {{TRIM}}</h1>
+<div class="specs"><span>VIN</span> <span>{{VIN}}</span> <span>Stock</span> <span>{{STOCK}}</span></div>
+<a href="#" class="btn">Value Your Trade</a>
+<button class="btn btn-primary" id="cta">Check Availability</button>
+<div class="modal" id="modal" role="dialog"><button aria-label="Close" onclick="document.getElementById('modal').classList.remove('open')">×</button>
+ <iframe id="leadframe" title="Lead form" style="width:100%;height:480px;border:0"></iframe></div>
+<script>
+document.getElementById('cta').onclick = () => {
+  document.getElementById('leadframe').src = '/lead-frame.html?vin={{VIN}}';
+  document.getElementById('modal').classList.add('open');
+};
+</script>
+<div class="footer">Bravo Honda &middot; 45 Elm Street, Nashua, NH 03060</div>
+</body></html>

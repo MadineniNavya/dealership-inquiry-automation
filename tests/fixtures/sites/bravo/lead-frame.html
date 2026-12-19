@@ -1,0 +1,29 @@
+<!doctype html><html><head><style>
+.cb{position:relative}.cb input{opacity:0;position:absolute;left:0;top:0;width:1px;height:1px}.cb label{padding-left:22px}
+</style></head><body>
+<div id="wrap"><h3>Check Availability</h3>
+<form id="f">
+ <input name="first_name" placeholder="First Name*" required>
+ <input name="last_name" placeholder="Last Name*" required>
+ <input name="email_address" placeholder="Email Address*" required>
+ <input name="phone_number" placeholder="Phone Number" id="phone">
+ <input name="zip" placeholder="ZIP Code*" required>
+ <div class="cb"><input type="checkbox" id="consent" name="consent" required><label for="consent">I agree to be contacted about this inquiry by phone, text or email (required)</label></div>
+ <div class="cb"><input type="checkbox" id="promo" name="promo"><label for="promo">Sign me up for promotional emails</label></div>
+ <button type="submit">Check Availability</button>
+</form><p id="err" style="color:red"></p></div>
+<script>
+const phone = document.getElementById('phone');
+phone.addEventListener('input', () => {           // mask: (847) 654-3210
+  const d = phone.value.replace(/\D/g,'').slice(0,10);
+  phone.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d;
+});
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const body = new URLSearchParams(new FormData(e.target));
+  body.set('vin', new URLSearchParams(location.search).get('vin') || '');
+  const r = await fetch('/api/lead', {method:'POST', body});
+  const j = await r.json();
+  document.getElementById('wrap').innerHTML = j.success ? "<h3>Thanks, Test! We've received your request.</h3>" : '<p>Something went wrong.</p>';
+});
+</script></body></html>

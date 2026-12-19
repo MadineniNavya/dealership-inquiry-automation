@@ -1,0 +1,29 @@
+<!doctype html><html><head><title>New {{YEAR}} {{MAKE}} {{MODEL}} {{TRIM}} | Alpha Toyota</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Car","name":"New {{YEAR}} {{MAKE}} {{MODEL}} {{TRIM}}","vehicleIdentificationNumber":"{{VIN}}","vehicleModelDate":"{{YEAR}}","brand":{"@type":"Brand","name":"{{MAKE}}"},"model":"{{MODEL}}"}</script>
+</head><body>
+<h1>New {{YEAR}} {{MAKE}} {{MODEL}} {{TRIM}}</h1>
+<p>VIN: {{VIN}} &middot; Stock #: {{STOCK}} &middot; MSRP ${{PRICE}}</p>
+<section id="lead"><h2>Check Availability</h2>
+<form id="leadform" novalidate>
+  <div><label for="fn">First Name *</label><input id="fn" name="firstName" required></div>
+  <div><label for="ln">Last Name *</label><input id="ln" name="lastName" required></div>
+  <div><label for="em">Email *</label><input id="em" name="email" type="email" required></div>
+  <div><label for="ph">Phone</label><input id="ph" name="phone" type="tel"></div>
+  <div><label for="cm">Comments</label><textarea id="cm" name="comments"></textarea></div>
+  <div><label><input type="checkbox" name="optin"> Send me special offers and promotions</label></div>
+  <button type="submit">Send Inquiry</button>
+  <div id="msg" role="status"></div>
+</form></section>
+<script>
+document.getElementById('leadform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, data = Object.fromEntries(new FormData(f));
+  data.optin = f.optin.checked; data.vin = '{{VIN}}';
+  const r = await fetch('/api/lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+  const j = await r.json();
+  if (j.success) { document.getElementById('lead').innerHTML = '<h2>Thank you!</h2><p>Your inquiry has been received. A sales associate will contact you shortly.</p>'; }
+  else { document.getElementById('msg').textContent = 'Sorry, there was an error submitting your request. Please try again.'; }
+});
+</script>
+<footer>Alpha Toyota, 123 Main St, Andover, MA 01810</footer>
+</body></html>

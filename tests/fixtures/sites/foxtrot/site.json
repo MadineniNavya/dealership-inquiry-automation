@@ -1,0 +1,12 @@
+{
+  "description": "DealerOn-style searchnew.aspx; 'Model Showroom' decoy; single Full Name field; required Preferred Contact select; native POST that redirects to a thank-you page.",
+  "routes": {"/": "index.html", "/searchnew.aspx": "inventory.html", "/showroom/": "showroom.html", "/thank-you/": "thanks.html"},
+  "vdp_patterns": [{"regex": "^/new-Salem-\\d{4}-[A-Za-z0-9-]+-(?P<vin>[A-Za-z0-9]{17})$", "file": "vdp.html"}],
+  "lead_endpoint": "/api/lead",
+  "lead_response": {"redirect": "/thank-you/"},
+  "vehicles": [
+    {"vin": "1FTFW1E53SFA11223", "year": 2025, "make": "Ford", "model": "F-150", "trim": "XLT", "stock": "F6001"},
+    {"vin": "3GNKBCRS4SS556677", "year": 2025, "make": "Ford", "model": "Explorer", "trim": "ST", "stock": "F6002"}
+  ],
+  "expected_status": "CONFIRMED"
+}

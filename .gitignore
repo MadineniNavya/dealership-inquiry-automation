@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Secrets / local config
+.env
+.env.*
+*.pem
+
+# Run output: reports, debug screenshots/HTML dumps, duplicate-lead ledger
+results/*
+!results/.gitkeep
+
+# Browser state
+playwright-profile/
+user-data-dir/
+*.har
+storage_state.json
+cookies.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

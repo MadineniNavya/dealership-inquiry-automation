@@ -1,0 +1,13 @@
+{
+  "description": "Dealer.com-style paths; labeled native form posting JSON via fetch; inline thank-you message; newsletter decoy form.",
+  "routes": {"/": "index.html", "/new-inventory/index.htm": "inventory.html", "/used-inventory/index.htm": "used.html", "/contact-us/": "contact.html"},
+  "vdp_patterns": [{"regex": "^/new/[A-Za-z]+/\\d{4}-[A-Za-z0-9-]+-(?P<vin>[A-Za-z0-9]{17})\\.htm$", "file": "vdp.html"}],
+  "lead_endpoint": "/api/lead",
+  "lead_response": {"status": 200, "content_type": "application/json", "body": "{\"success\": true, \"leadId\": \"A-1001\"}"},
+  "vehicles": [
+    {"vin": "4T1G11AK8SU123456", "year": 2025, "make": "Toyota", "model": "Camry", "trim": "SE", "stock": "T1001", "price": "31,200"},
+    {"vin": "4T1G11AKXSU654321", "year": 2025, "make": "Toyota", "model": "Camry", "trim": "XSE", "stock": "T1002", "price": "35,900"},
+    {"vin": "5TDKRKEC4SS112233", "year": 2025, "make": "Toyota", "model": "Tundra", "trim": "SR5", "stock": "T1003", "price": "52,100"}
+  ],
+  "expected_status": "CONFIRMED"
+}
